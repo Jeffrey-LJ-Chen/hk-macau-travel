@@ -1,5 +1,5 @@
-// ---------- Tabs: Day 1-5, map, info (single level) ----------
-let currentTab = 'schedule';
+// ---------- Tabs: info, Day 1-5 (single level) ----------
+let currentTab = 'info';
 let currentDay = 'day1';
 
 function updateNav() {
@@ -14,13 +14,14 @@ function showTab(tabId) {
   currentTab = tabId;
   document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
   updateNav();
-  if (tabId === 'map') initMap();
+  if (tabId === 'schedule') placeMap();
 }
 
 function showDay(dayId) {
   currentDay = dayId;
   document.querySelectorAll('.day-content').forEach(c => c.classList.toggle('active', c.id === dayId));
   updateNav();
+  if (currentTab === 'schedule') placeMap();
 }
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -31,18 +32,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// During the trip, open on today's day
-(function selectToday() {
-  const start = new Date(2027, 2, 17);
-  const now = new Date();
-  const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
-  if (diff >= 0 && diff <= 4) showDay('day' + (diff + 1));
-})();
-
 // ---------- Places (read from the schedule) ----------
-const HK = [[22.272, 114.143], [22.347, 114.198]];
-const MACAU = [[22.140, 113.535], [22.201, 113.593]];
-
 const places = [];
 document.querySelectorAll('details.schedule-item[data-lat]').forEach(el => {
   const transport = el.querySelector('.transport-tag.ferry');
@@ -91,17 +81,6 @@ allPlaces.forEach(p => {
 
 // ---------- Map ----------
 let map, onlineLayer, routeLine, locationMarker;
-let currentFilter = 'hk';
-
-function inBox(p, box) {
-  return p.lat >= box[0][0] && p.lat <= box[1][0] && p.lng >= box[0][1] && p.lng <= box[1][1];
-}
-
-function matches(p, filter) {
-  if (filter === 'hk') return inBox(p, HK);
-  if (filter === 'macau') return inBox(p, MACAU);
-  return p.day === filter;
-}
 
 function initMap() {
   if (map) {
@@ -192,48 +171,45 @@ function initMap() {
   });
   map.on('locationerror', () => alert('無法取得目前位置，請確認已允許定位權限。'));
 
-  applyFilter(currentFilter);
 }
 
-function applyFilter(filter, focus) {
-  currentFilter = filter;
-  document.querySelectorAll('.map-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
-  if (!map) return;
+// The single map lives at the top of whichever day is open
+function placeMap() {
+  const box = document.getElementById('day-map-box');
+  const day = document.getElementById(currentDay);
+  if (box.parentNode !== day) day.prepend(box);
+  initMap();
+  if (map) showDayOnMap(currentDay);
+}
 
-  const shown = allPlaces.filter(p => matches(p, filter));
+function showDayOnMap(dayId, focus) {
+  const shown = allPlaces.filter(p => p.day === dayId);
   allPlaces.forEach(p => {
     if (shown.includes(p)) p.marker.addTo(map);
     else p.marker.remove();
   });
 
   if (routeLine) routeLine.remove();
-  routeLine = null;
-  if (filter.startsWith('day')) {
-    routeLine = L.polyline(shown.map(p => [p.lat, p.lng]), { color: '#086e76', weight: 3, opacity: 0.7, dashArray: '6 8' }).addTo(map);
-  }
+  routeLine = L.polyline(shown.map(p => [p.lat, p.lng]), { color: '#086e76', weight: 3, opacity: 0.7, dashArray: '6 8' }).addTo(map);
 
+  map.closePopup();
   if (focus) {
-    map.setView([focus.lat, focus.lng], 15);
+    map.setView([focus.lat, focus.lng], 15, { animate: false });
     focus.marker.openPopup();
   } else if (shown.length) {
-    map.fitBounds(L.latLngBounds(shown.map(p => [p.lat, p.lng])).pad(0.25), { maxZoom: 15 });
+    // Ferry day covers both cities: frame the Macau stops, the Hong Kong pier is a pan away
+    const macau = shown.filter(p => p.lng < 113.8);
+    const frame = macau.length && macau.length < shown.length ? macau : shown;
+    map.fitBounds(L.latLngBounds(frame.map(p => [p.lat, p.lng])).pad(0.2), { maxZoom: 15, animate: false });
   }
 }
 
-document.querySelectorAll('.map-filter').forEach(btn => {
-  btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-});
-
 function focusPlace(p) {
-  currentFilter = p.day;
-  showTab('map');
-  applyFilter(p.day, p);
-  window.scrollTo(0, 0);
+  showDayOnMap(p.day, p);
+  document.getElementById('day-map-box').scrollIntoView({ block: 'start' });
 }
 
 function openInSchedule(p) {
-  showTab('schedule');
-  showDay(p.day);
   p.el.open = true;
   p.el.scrollIntoView({ block: 'start' });
 }
@@ -263,10 +239,24 @@ if (!navigator.onLine) {
   offlineBanner.classList.add('show');
 }
 
-// ---------- Deep links: #map, #info, #day3 ----------
+// ---------- Start-up ----------
+// During the trip, open on today's day
+(function selectToday() {
+  const start = new Date(2027, 2, 17);
+  const now = new Date();
+  const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+  if (diff >= 0 && diff <= 4) {
+    showDay('day' + (diff + 1));
+    showTab('schedule');
+  }
+})();
+
+// Deep links: #info, #day3
 (function openFromHash() {
   const id = location.hash.slice(1);
-  if (/^day[1-5]$/.test(id)) showDay(id);
-  else if (id === 'map' || id === 'info') showTab(id);
+  if (/^day[1-5]$/.test(id)) {
+    showDay(id);
+    showTab('schedule');
+  } else if (id === 'info') showTab(id);
   if (id) window.addEventListener('load', () => window.scrollTo(0, 0));
 })();

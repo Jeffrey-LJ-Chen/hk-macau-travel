@@ -783,9 +783,17 @@ details.schedule-item[open] > summary .schedule-activity {
   color: white;
 }
 
+#day-map-box {
+  margin-bottom: 12px;
+  scroll-margin-top: 60px;
+}
+
+details.schedule-item {
+  scroll-margin-top: 56px;
+}
+
 #leaflet-map {
-  height: 62vh;
-  min-height: 340px;
+  height: 250px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: #dfe9ec;
@@ -858,8 +866,10 @@ details.schedule-item[open] > summary .schedule-activity {
 
 .map-legend {
   display: flex;
-  gap: 16px;
-  margin: 10px 2px 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 8px 2px 0;
   font-size: 13px;
   color: var(--text-light);
 }
@@ -880,7 +890,7 @@ details.schedule-item[open] > summary .schedule-activity {
 .offline-map-note {
   font-size: 12px;
   color: var(--text-light);
-  margin: 0 2px;
+  margin-left: auto;
 }
 
 /* Credits */

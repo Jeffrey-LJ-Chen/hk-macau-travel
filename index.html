@@ -20,20 +20,28 @@
   </header>
 
   <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="schedule" data-day="day1">Day 1</button>
+    <button class="tab-btn active" data-tab="info">資訊</button>
+    <button class="tab-btn" data-tab="schedule" data-day="day1">Day 1</button>
     <button class="tab-btn" data-tab="schedule" data-day="day2">Day 2</button>
     <button class="tab-btn" data-tab="schedule" data-day="day3">Day 3</button>
     <button class="tab-btn" data-tab="schedule" data-day="day4">Day 4</button>
     <button class="tab-btn" data-tab="schedule" data-day="day5">Day 5</button>
-    <button class="tab-btn" data-tab="map">地圖</button>
-    <button class="tab-btn" data-tab="info">資訊</button>
   </nav>
 
   <main>
     <!-- 行程 -->
-    <section id="schedule" class="tab-content active">
+    <section id="schedule" class="tab-content">
       <!-- DAY 1 -->
       <div id="day1" class="day-content active">
+        <div id="day-map-box">
+          <div id="leaflet-map"></div>
+          <div class="map-legend">
+            <div class="legend-item"><span class="legend-dot attraction"></span>景點</div>
+            <div class="legend-item"><span class="legend-dot food"></span>美食</div>
+            <div class="legend-item"><span class="legend-dot transport"></span>交通</div>
+            <span class="offline-map-note">離線可用・點標記看介紹</span>
+          </div>
+        </div>
         <div class="day-card">
           <div class="day-header">
             <span class="day-num">DAY 1</span>
@@ -728,33 +736,8 @@
       </div>
     </section>
 
-    <!-- 地圖 -->
-    <section id="map" class="tab-content">
-      <h2 class="section-title">景點地圖</h2>
-
-      <div class="map-controls">
-        <button class="map-filter active" data-filter="hk">香港</button>
-        <button class="map-filter" data-filter="macau">澳門</button>
-        <button class="map-filter" data-filter="day1">D1</button>
-        <button class="map-filter" data-filter="day2">D2</button>
-        <button class="map-filter" data-filter="day3">D3</button>
-        <button class="map-filter" data-filter="day4">D4</button>
-        <button class="map-filter" data-filter="day5">D5</button>
-      </div>
-
-      <div id="leaflet-map"></div>
-
-      <div class="map-legend">
-        <div class="legend-item"><span class="legend-dot attraction"></span>景點</div>
-        <div class="legend-item"><span class="legend-dot food"></span>美食</div>
-        <div class="legend-item"><span class="legend-dot transport"></span>交通</div>
-      </div>
-
-      <p class="offline-map-note">香港、澳門行程範圍的地圖已內建，離線也能看（最細到街道層級）。連線時可再放大看更細的地圖。點標記可跳到該行程。</p>
-    </section>
-
     <!-- 實用資訊 -->
-    <section id="info" class="tab-content">
+    <section id="info" class="tab-content active">
       <h2 class="section-title">實用資訊</h2>
 
       <div class="info-card">
