@@ -10,6 +10,7 @@
   <title>香港澳門自由行 2027</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,11 +21,12 @@
 
   <nav class="tab-nav">
     <button class="tab-btn active" data-tab="schedule">行程</button>
+    <button class="tab-btn" data-tab="map">地圖</button>
     <button class="tab-btn" data-tab="info">資訊</button>
   </nav>
 
   <main>
-    <!-- 行程總覽 -->
+    <!-- 行程 -->
     <section id="schedule" class="tab-content active">
       <div class="flight-card">
         <div class="flight-header">長榮航空</div>
@@ -40,602 +42,734 @@
         </div>
       </div>
 
+      <!-- Day Tabs -->
+      <nav class="day-tabs">
+        <button class="day-tab active" data-day="day1">Day 1</button>
+        <button class="day-tab" data-day="day2">Day 2</button>
+        <button class="day-tab" data-day="day3">Day 3</button>
+        <button class="day-tab" data-day="day4">Day 4</button>
+        <button class="day-tab" data-day="day5">Day 5</button>
+      </nav>
+
       <!-- DAY 1 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-num">DAY 1</span>
-          <span class="day-date">3/17 (三)</span>
-        </div>
-        <div class="day-title">抵達香港・維港夜景</div>
+      <div id="day1" class="day-content active">
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-num">DAY 1</span>
+            <span class="day-date">3/17 (三) 香港</span>
+          </div>
+          <div class="day-title">抵達香港・維港夜景</div>
 
-        <div class="schedule-list">
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">13:00-14:30</span>
-              <span class="transport-tag transit">大眾運輸</span>
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">13:00-14:30</span>
+                <span class="transport-tag transit">機場快線</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">機場前往飯店，寄放行李</div>
+              </div>
             </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">機場快線或巴士前往飯店，寄放行李</div>
+
+            <details class="schedule-item expandable" data-lat="22.2958" data-lng="114.1687" data-name="海港城">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">15:00-18:00</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">海港城購物</div>
+                  <span class="expand-hint">60-120 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/harbour-city.jpg" alt="海港城" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">香港最大的購物中心，位於尖沙咀海濱，擁有超過450間商店、50間餐廳及兩間電影院。商場直接連接維多利亞港海濱長廊，可欣賞港島天際線。</p>
+                <p><strong>推薦：</strong>海運大廈觀景露台、LCX時尚購物區、海港城美術館</p>
+                <p><strong>必看：</strong>面向維港的落地玻璃、海濱長廊日落</p>
+                <p><strong>注意：</strong>商場範圍極大，建議先選定想逛的區域</p>
+                <p><strong>費用：</strong>入場免費</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.2958&amp;mlon=114.1687#map=17/22.2958/114.1687" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=海港城+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.2958,114.1687" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.2937" data-lng="114.1745" data-name="星光大道">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">18:00-20:30</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">星光大道・維港夜景</div>
+                  <span class="expand-hint">45-90 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/avenue-of-stars.jpg" alt="星光大道" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">沿維多利亞港的海濱長廊，以香港電影為主題。地面鑲嵌超過100位香港電影明星的手印和簽名，包括李小龍、成龍、梅艷芳等傳奇巨星。傍晚時分是欣賞港島天際線的最佳地點。</p>
+                <p><strong>推薦：</strong>李小龍銅像、梅艷芳銅像、麥兜雕塑</p>
+                <p><strong>必看：</strong>幻彩詠香江燈光秀（每晚8點，約10分鐘）</p>
+                <p><strong>注意：</strong>海邊風大，建議帶薄外套；燈光秀時間以官方公告為準</p>
+                <p><strong>費用：</strong>免費</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.2937&amp;mlon=114.1745#map=17/22.2937/114.1745" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=星光大道+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.2937,114.1745" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">20:30</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">晚餐後返回飯店休息</div>
+              </div>
             </div>
           </div>
 
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">15:00-18:00</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">海港城購物</div>
-                <span class="expand-hint">60-120 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">尖沙咀大型海濱商場，兼顧逛街與維港景色。</p>
-              <p><strong>推薦：</strong>逛海運大廈；找海景觀景位置；在商場用餐休息。</p>
-              <p><strong>注意：</strong>商場範圍大，先選想逛的品牌；時間不足直接往海濱。</p>
-              <p><strong>費用：</strong>入場免費，購物餐飲另計</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=海港城+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Harbour+City,+Tsim+Sha+Tsui,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">18:00-20:30</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">星光大道・維港夜景</div>
-                <span class="expand-hint">45-90 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">沿維多利亞港的電影主題海濱步道，適合傍晚欣賞港島天際線。</p>
-              <p><strong>推薦：</strong>找電影名人手印、李小龍雕像；拍維港全景；可等候幻彩詠香江。</p>
-              <p><strong>注意：</strong>燈光秀以官方當日公告為準；海邊風大，帶薄外套。</p>
-              <p><strong>費用：</strong>戶外免費</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=星光大道+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Avenue+of+Stars,+Tsim+Sha+Tsui,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">晚餐後</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">返回飯店休息</div>
-            </div>
-          </div>
+          <div class="day-tip">第一天不要排太滿，海港城和星光大道可步行串連。</div>
         </div>
-
-        <div class="day-tip">抵港後不要排太滿；海港城和星光大道可一起逛。</div>
       </div>
 
       <!-- DAY 2 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-num">DAY 2</span>
-          <span class="day-date">3/18 (四)</span>
-        </div>
-        <div class="day-title">黃大仙・港島電車・旺角</div>
+      <div id="day2" class="day-content">
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-num">DAY 2</span>
+            <span class="day-date">3/18 (四) 香港</span>
+          </div>
+          <div class="day-title">黃大仙・港島電車・旺角</div>
 
-        <div class="schedule-list">
-          <details class="schedule-item expandable">
-            <summary>
+          <div class="schedule-list">
+            <details class="schedule-item expandable" data-lat="22.3428" data-lng="114.1936" data-name="黃大仙祠">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">09:00-10:45</span>
+                  <span class="transport-tag transit">港鐵</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">黃大仙祠參拜</div>
+                  <span class="expand-hint">45-75 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/wong-tai-sin.jpg" alt="黃大仙祠" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">香港最著名的廟宇之一，建於1921年，供奉道教神仙黃大仙。廟宇以「有求必應」聞名，每年吸引數百萬信眾前來祈福。建築融合中國傳統寺廟風格，包括牌坊、大殿、從心苑等。</p>
+                <p><strong>推薦：</strong>主殿參拜、求籤解籤、從心苑庭園</p>
+                <p><strong>必看：</strong>九龍壁、鸞鳳浮雕、傳統香爐</p>
+                <p><strong>注意：</strong>尊重宗教禮儀，衣著端莊；解籤需付費，先詢問價格</p>
+                <p><strong>費用：</strong>入廟免費，香油及解籤另計</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.3428&amp;mlon=114.1936#map=17/22.3428/114.1936" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=黃大仙祠+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.3428,114.1936" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable food-item" data-lat="22.2876" data-lng="114.1469" data-name="六安居">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">約11:15</span>
+                  <span class="transport-tag transit">港鐵</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">六安居 - 港式飲茶</div>
+                  <span class="expand-hint">45-75 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/luk-on-kui.jpg" alt="六安居" loading="lazy" onerror="this.parentNode.hidden=true">
+                  <span class="image-caption">前身蓮香居時期的推車點心</span>
+                </div>
+                <p class="detail-desc">原蓮香居，是香港少數保留傳統點心推車服務的老式茶樓。店內保持舊式茶樓氛圍，可體驗道地港式「飲茶」文化，推車阿姨會推著各式點心在桌間穿梭。</p>
+                <p><strong>推薦：</strong>蝦餃、燒賣、叉燒包、蛋撻、馬拉糕</p>
+                <p><strong>必試：</strong>傳統推車點心、蓮蓉包、糯米雞</p>
+                <p><strong>注意：</strong>熱門時段可能併桌；推車點心售完即止；建議早到</p>
+                <p><strong>費用：</strong>約 HK$80-150/人</p>
+                <p class="detail-address">上環德輔道西40-50號2-3樓</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.2876&amp;mlon=114.1469#map=17/22.2876/114.1469" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=六安居+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.2876,114.1469" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.2840" data-lng="114.1553" data-name="中環街市">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">約13:00</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">中環街市</div>
+                  <span class="expand-hint">30-60 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/central-market.jpg" alt="中環街市" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">建於1939年的歷史建築，原為傳統街市，2021年活化重開成為集餐飲、零售、文化於一體的城市綠洲。保留了包浩斯建築風格和舊式電梯、樓梯等歷史元素。</p>
+                <p><strong>推薦：</strong>Cooked Market美食廣場、設計選物店、天台花園</p>
+                <p><strong>必看：</strong>中央樓梯、復古電梯、歷史展覽區</p>
+                <p><strong>注意：</strong>適合下雨天行程；可在此休息吹冷氣</p>
+                <p><strong>費用：</strong>免費入場</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.2840&amp;mlon=114.1553#map=17/22.2840/114.1553" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=中環街市+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.2840,114.1553" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.2781" data-lng="114.1808" data-name="鵝頸橋打小人">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">14:00-16:30</span>
+                  <span class="transport-tag transit">叮叮車</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">叮叮車 → 鵝頸橋打小人</div>
+                  <span class="expand-hint">20-40 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/villain-hitting.jpg" alt="鵝頸橋打小人" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">銅鑼灣鵝頸橋底的傳統民俗活動，師傅用拖鞋敲打紙人，象徵驅除小人、消災解難。這項習俗已有數十年歷史，被列為香港非物質文化遺產。</p>
+                <p><strong>體驗：</strong>觀看師傅打小人儀式，或親自體驗</p>
+                <p><strong>必知：</strong>先問清楚價格再決定是否體驗</p>
+                <p><strong>注意：</strong>未經同意勿近距離拍攝他人；叮叮車後門上車、前門付款下車</p>
+                <p><strong>費用：</strong>觀看免費，體驗約 HK$50-100</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.2781&amp;mlon=114.1808#map=17/22.2781/114.1808" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=鵝頸橋+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.2781,114.1808" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.3180" data-lng="114.1709" data-name="女人街">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">17:00-18:30</span>
+                  <span class="transport-tag transit">港鐵</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">女人街</div>
+                  <span class="expand-hint">30-60 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/ladies-market.jpg" alt="女人街" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">旺角通菜街的露天市集，全長約1公里，有超過100個攤位。以售賣女性服飾、配件、手袋起家而得名，現在也有各種紀念品、電子產品、玩具等。</p>
+                <p><strong>推薦：</strong>服飾配件、特色紀念品、手機配件</p>
+                <p><strong>必知：</strong>可嘗試議價，但不要太過分</p>
+                <p><strong>注意：</strong>注意隨身物品；攤檔下午才陸續營業</p>
+                <p><strong>費用：</strong>自由購物</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.3180&amp;mlon=114.1709#map=17/22.3180/114.1709" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=女人街+旺角+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.3180,114.1709" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable food-item" data-lat="22.3161" data-lng="114.1711" data-name="女人街食飯公司">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">18:30-19:45</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">女人街食飯公司 - 晚餐</div>
+                  <span class="expand-hint">60-75 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/sik-fan-company.jpg" alt="女人街食飯公司" loading="lazy" onerror="this.parentNode.hidden=true">
+                  <span class="image-caption">示意圖：港式煲仔飯（非該店實拍）</span>
+                </div>
+                <p class="detail-desc">以復古大排檔風格裝潢的港式餐廳，主打懷舊粵菜和創意料理。店內佈滿霓虹燈招牌和舊香港元素，適合拍照打卡。</p>
+                <p><strong>推薦：</strong>黑松露厚蝦多士、煲仔飯、避風塘炒蟹</p>
+                <p><strong>必試：</strong>港式奶茶、菠蘿油、西多士</p>
+                <p><strong>注意：</strong>熱門餐廳建議訂位；週末人多</p>
+                <p><strong>費用：</strong>約 HK$150-250/人</p>
+                <p class="detail-address">旺角通菜街1A-1L威達商業大廈1樓B室</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.3161&amp;mlon=114.1711#map=17/22.3161/114.1711" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=女人街食飯公司+旺角" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.3161,114.1711" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.3183" data-lng="114.1686" data-name="朗豪坊">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">20:00-21:00</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">波鞋街 & 朗豪坊</div>
+                  <span class="expand-hint">30-60 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/langham-place.jpg" alt="朗豪坊" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">波鞋街（花園街）集中了數十間運動鞋專門店，是球鞋迷天堂。朗豪坊則是旺角地標性購物中心，擁有15層購物樓層和60米高的通天電梯。</p>
+                <p><strong>推薦：</strong>波鞋街比價購鞋、朗豪坊高層觀景</p>
+                <p><strong>必看：</strong>朗豪坊通天電梯（香港最長的室內扶手電梯）</p>
+                <p><strong>注意：</strong>購買球鞋記得核對退換貨政策</p>
+                <p><strong>費用：</strong>自由購物</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.3183&amp;mlon=114.1686#map=17/22.3183/114.1686" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=朗豪坊+香港" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.3183,114.1686" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
               <div class="schedule-time">
-                <span class="time">09:00-10:45</span>
+                <span class="time">21:00</span>
                 <span class="transport-tag transit">港鐵</span>
               </div>
               <div class="schedule-main">
-                <div class="schedule-activity">黃大仙祠參拜</div>
-                <span class="expand-hint">45-75 分鐘</span>
+                <div class="schedule-activity">回飯店整理行李</div>
               </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">香港著名民間信仰場所，可觀察祈福、求籤及廟宇建築。</p>
-              <p><strong>推薦：</strong>參觀主殿、祈福、欣賞庭園；如需解籤先詢問價格。</p>
-              <p><strong>注意：</strong>尊重宗教儀式，不阻礙參拜；開放區域以公告為準。</p>
-              <p><strong>費用：</strong>一般參觀免費，香油及解籤另計</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=黃大仙祠+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Wong+Tai+Sin+Temple,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable food-item">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">約11:15</span>
-                <span class="transport-tag transit">港鐵</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">六安居 - 港式飲茶</div>
-                <span class="expand-hint">45-75 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">原蓮香居，保留傳統點心推車及老式茶樓氣氛。</p>
-              <p><strong>推薦：</strong>試燒賣、蝦餃、包點或當日推車點心；兩人分食可多試幾款。</p>
-              <p><strong>注意：</strong>可能併桌，熱門點心售完即止。</p>
-              <p><strong>費用：</strong>餐飲按點單計價</p>
-              <p class="detail-address">上環德輔道西40-50號2-3樓</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=六安居+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=六安居+Luk+On+Kui,+Sheung+Wan,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">約13:00</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">中環街市</div>
-                <span class="expand-hint">30-60 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">舊街市活化為餐飲、選物和文化空間，仍可感受老街市的建築特色。</p>
-              <p><strong>推薦：</strong>看保留的樓梯和歷史元素；逛設計小店；喝咖啡休息。</p>
-              <p><strong>注意：</strong>適合下雨時逛；前往電車站前先查東行方向。</p>
-              <p><strong>費用：</strong>一般入場免費</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=中環街市+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Central+Market,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">14:00-16:30</span>
-                <span class="transport-tag transit">電車</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">叮叮車 → 鵝頸橋打小人</div>
-                <span class="expand-hint">20-40 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">銅鑼灣橋底的打小人攤位，是香港傳統民俗文化之一。</p>
-              <p><strong>推薦：</strong>先問師傅儀式內容、總價，再決定是否體驗；也可只觀察。</p>
-              <p><strong>注意：</strong>未經同意不要近距離拍攝他人儀式；叮叮車從後門上車，前門付款下車。</p>
-              <p><strong>費用：</strong>體驗付費，先問價</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=鵝頸橋+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Canal+Road+Flyover,+Wan+Chai,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">17:00-18:30</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">女人街</div>
-                <span class="expand-hint">30-60 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">旺角通菜街的露天市集，以服飾、配件和小商品為主。</p>
-              <p><strong>推薦：</strong>逛攤位、比較價格、買小紀念品；注意隨身物品。</p>
-              <p><strong>注意：</strong>攤檔開張時間不一；不確定品質時不要急著購買。</p>
-              <p><strong>費用：</strong>自由逛街</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=女人街+旺角+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Ladies+Market,+Tung+Choi+Street,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable food-item">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">18:30-19:45</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">女人街食飯公司 - 晚餐</div>
-                <span class="expand-hint">60-75 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">以懷舊大排檔風格呈現港式小炒。</p>
-              <p><strong>推薦：</strong>可考慮黑松露厚蝦多士、煲仔飯及粵式小炒；兩人分食。</p>
-              <p><strong>注意：</strong>確認訂位及候位時間。</p>
-              <p><strong>費用：</strong>餐飲按點單計價</p>
-              <p class="detail-address">旺角通菜街1A-1L威達商業大廈1樓B室</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=女人街食飯公司+旺角" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Ladies+Street+Sik+Fan+Co,+Mong+Kok,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">20:00-21:00</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">波鞋街 & 朗豪坊</div>
-                <span class="expand-hint">30-60 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">花園街的運動鞋商店集中區，朗豪坊為大型購物中心。</p>
-              <p><strong>推薦：</strong>比較球鞋款式和價格；朗豪坊看高挑中庭、買飲料休息。</p>
-              <p><strong>注意：</strong>核對退換貨與保固；離開時確認港鐵出口方向。</p>
-              <p><strong>費用：</strong>自由逛街</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=朗豪坊+香港" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Langham+Place,+Mong+Kok,+Hong+Kong" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">21:00</span>
-              <span class="transport-tag transit">港鐵</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">回飯店整理行李</div>
             </div>
           </div>
-        </div>
 
-        <div class="day-tip">先黃大仙，再港島與旺角；東行叮叮車從後門上車，前門付款下車。</div>
+          <div class="day-tip">叮叮車後門上車、前門付款下車，車資約 HK$3.3（以現場公告為準）。</div>
+        </div>
       </div>
 
       <!-- DAY 3 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-num">DAY 3</span>
-          <span class="day-date">3/19 (五)</span>
+      <div id="day3" class="day-content">
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-num">DAY 3</span>
+            <span class="day-date">3/19 (五) 香港→澳門</span>
+          </div>
+          <div class="day-title">港澳渡輪・歷史城區</div>
+
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">07:30-08:30</span>
+                <span class="transport-tag transit">港鐵</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">退房，前往上環港澳碼頭</div>
+              </div>
+            </div>
+
+            <details class="schedule-item expandable" data-lat="22.2887" data-lng="114.1524" data-name="港澳碼頭">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">09:00-10:00</span>
+                  <span class="transport-tag ferry">渡輪</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">渡輪前往澳門</div>
+                  <span class="expand-hint">約1小時</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/turbojet.jpg" alt="噴射飛航" loading="lazy" onerror="this.parentNode.hidden=true">
+                  <span class="image-caption">噴射飛航高速船</span>
+                </div>
+                <p class="detail-desc">從上環港澳碼頭（信德中心3樓）搭乘噴射飛航前往澳門外港碼頭，航程約1小時。高速船穿越珠江口，沿途可欣賞海景。</p>
+                <p><strong>船公司：</strong>噴射飛航 TurboJet</p>
+                <p><strong>建議：</strong>提前30分鐘到碼頭辦理登船手續</p>
+                <p><strong>注意：</strong>船班需提前訂票；暈船者可選靠後座位</p>
+                <p><strong>費用：</strong>約 HK$170-200（依艙等）</p>
+                <div class="detail-actions">
+                  <a href="https://www.turbojet.com.hk/" target="_blank">噴射飛航官網</a>
+                  <a href="https://www.openstreetmap.org/?mlat=22.2887&amp;mlon=114.1524#map=17/22.2887/114.1524" target="_blank">OpenStreetMap</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">10:30-11:30</span>
+                <span class="transport-tag driving">計程車</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">寄存行李，前往歷史城區</div>
+              </div>
+            </div>
+
+            <details class="schedule-item expandable" data-lat="22.1938" data-lng="113.5400" data-name="議事亭前地">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">11:30-12:30</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">議事亭前地 → 玫瑰聖母堂</div>
+                  <span class="expand-hint">30-45 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/senado-square.jpg" alt="議事亭前地" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">澳門的市中心廣場，鋪設葡萄牙特色碎石波浪紋地磚，四周環繞著色彩繽紛的歐式建築。玫瑰聖母堂建於1587年，是澳門最古老的教堂之一，以巴洛克風格著稱。</p>
+                <p><strong>推薦：</strong>廣場中央噴水池、民政總署大樓、玫瑰堂聖物寶庫</p>
+                <p><strong>必看：</strong>波浪紋地磚、黃色教堂外觀、彩色窗戶</p>
+                <p><strong>注意：</strong>假日人潮多；石磚雨天濕滑小心行走</p>
+                <p><strong>費用：</strong>免費</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1938&amp;mlon=113.5400#map=17/22.1938/113.5400" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=議事亭前地+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1938,113.5400" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.1975" data-lng="113.5409" data-name="大三巴牌坊">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">12:30-14:00</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">大三巴牌坊 → 戀愛巷</div>
+                  <span class="expand-hint">30-45 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/ruins-of-st-paul.jpg" alt="大三巴牌坊" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">原為聖保祿大教堂，建於1602-1640年，1835年大火後僅存前壁。牌坊結合東西方藝術風格，雕刻精美，是澳門最具代表性的地標。戀愛巷位於牌坊旁，是一條充滿葡式浪漫風情的小巷。</p>
+                <p><strong>推薦：</strong>正面石雕細節、地下墓室、戀愛巷粉紅牆</p>
+                <p><strong>必看：</strong>耶穌會會徽、聖母雕像、日月星辰浮雕</p>
+                <p><strong>注意：</strong>階梯多，注意腳步；人多時看管好隨身物品</p>
+                <p><strong>費用：</strong>免費</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1975&amp;mlon=113.5409#map=17/22.1975/113.5409" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=大三巴牌坊+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1975,113.5409" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">14:00-15:00</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">午餐（歷史城區周邊）</div>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">15:00-16:30</span>
+                <span class="transport-tag driving">計程車</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">取行李，前往飯店 Check-in</div>
+              </div>
+            </div>
+
+            <div class="schedule-item optional">
+              <div class="schedule-time">
+                <span class="time">傍晚</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">（選遊）新濠天地看夜景</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-tip">渡輪建議提前訂票；澳門歷史城區可步行遊覽。</div>
         </div>
-        <div class="day-title">港澳渡輪・歷史城區</div>
-
-        <div class="schedule-list">
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">07:30-08:30</span>
-              <span class="transport-tag transit">港鐵</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">退房，前往上環港澳碼頭</div>
-            </div>
-          </div>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">09:00-10:00</span>
-                <span class="transport-tag ferry">渡輪</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">渡輪前往澳門</div>
-                <span class="expand-hint">約1小時</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">從上環港澳碼頭（信德中心）搭乘噴射飛航前往澳門外港碼頭。</p>
-              <p><strong>注意：</strong>船班需另行訂票，2027年船班未確認；提前抵達辦理報到。</p>
-              <p><strong>費用：</strong>需船票</p>
-              <div class="detail-actions">
-                <a href="https://www.turbojet.com.hk/" target="_blank">噴射飛航官網</a>
-                <a href="https://maps.apple.com/?q=港澳碼頭+上環" target="_blank">Apple Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">10:30-11:30</span>
-              <span class="transport-tag driving">計程車</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">寄存行李，前往歷史城區</div>
-            </div>
-          </div>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">11:30-12:30</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">議事亭前地 → 玫瑰聖母堂</div>
-                <span class="expand-hint">30-45 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">澳門市中心廣場，葡式波浪石磚與歷史建築相互映襯。玫瑰聖母堂為黃色教堂，宗教藝術具特色。</p>
-              <p><strong>推薦：</strong>在廣場拍照；看兩側建築；欣賞玫瑰堂外觀及室內空間。</p>
-              <p><strong>注意：</strong>假日人潮多，石磚雨天濕滑；教堂遇禮拜時保持安靜。</p>
-              <p><strong>費用：</strong>戶外免費</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=議事亭前地+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Senado+Square,+Macau" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">12:30-14:00</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">大三巴牌坊 → 戀愛巷</div>
-                <span class="expand-hint">30-45 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">昔日天主之母教堂的正面遺址，是澳門代表性地標。戀愛巷有葡式彩色建築適合拍照。</p>
-              <p><strong>推薦：</strong>由石階下方向上拍全景；近看石雕；戀愛巷拍彩色牆面。</p>
-              <p><strong>注意：</strong>人多時注意階梯與隨身物；戀愛巷狹窄，避開居民出入口。</p>
-              <p><strong>費用：</strong>戶外免費</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=大三巴牌坊+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Ruins+of+Saint+Paul,+Macau" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">14:00-15:00</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">午餐（歷史城區周邊）</div>
-            </div>
-          </div>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">15:00-16:30</span>
-              <span class="transport-tag driving">計程車</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">取行李，前往飯店 Check-in</div>
-            </div>
-          </div>
-
-          <div class="schedule-item optional">
-            <div class="schedule-time">
-              <span class="time">傍晚</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">（選遊）新濠天地看夜景</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="day-tip">先確認外港碼頭及行李寄存，再逛歷史城區。</div>
       </div>
 
       <!-- DAY 4 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-num">DAY 4</span>
-          <span class="day-date">3/20 (六)</span>
-        </div>
-        <div class="day-title">官也街・龍環葡韻・水舞間</div>
+      <div id="day4" class="day-content">
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-num">DAY 4</span>
+            <span class="day-date">3/20 (六) 澳門</span>
+          </div>
+          <div class="day-title">官也街・龍環葡韻・水舞間</div>
 
-        <div class="schedule-list">
-          <details class="schedule-item expandable">
-            <summary>
+          <div class="schedule-list">
+            <details class="schedule-item expandable" data-lat="22.1536" data-lng="113.5570" data-name="官也街">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">10:00-12:30</span>
+                  <span class="transport-tag driving">計程車</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">官也街美食散策</div>
+                  <span class="expand-hint">90-150 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/rua-do-cunha.jpg" alt="官也街" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">氹仔最熱鬧的美食街，全長約115米，聚集了眾多澳門傳統小吃和伴手禮店。兩旁是色彩繽紛的葡式建築，充滿異國風情。</p>
+                <p><strong>推薦美食：</strong></p>
+                <ul class="food-list">
+                  <li><strong>世記咖啡</strong> - 瓦煲咖啡、奶茶（消防局前地1號）</li>
+                  <li><strong>莫義記</strong> - 木糠布丁、大菜糕、榴槤雪糕（官也街9號A）</li>
+                  <li><strong>大利來記</strong> - 豬扒包（告利雅施利華街35號）</li>
+                </ul>
+                <p><strong>注意：</strong>不必每間都排隊，選2-3間試試即可</p>
+                <p><strong>費用：</strong>約 MOP$50-100/人</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1536&amp;mlon=113.5570#map=17/22.1536/113.5570" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=官也街+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1536,113.5570" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.1539" data-lng="113.5597" data-name="龍環葡韻">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">12:30-13:30</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">龍環葡韻</div>
+                  <span class="expand-hint">40-60 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/taipa-houses.jpg" alt="龍環葡韻" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">五幢建於1921年的薄荷綠色葡式住宅，是澳門八景之一。現已改建為博物館，展示土生葡人的生活方式、傳統服飾和民俗文化。</p>
+                <p><strong>推薦：</strong>土生葡人之家、海島之家、展覽館</p>
+                <p><strong>必看：</strong>薄荷綠建築外觀、復古家具、傳統服飾</p>
+                <p><strong>注意：</strong>展館可能有休館日，建議先查詢</p>
+                <p><strong>費用：</strong>戶外免費，展館約 MOP$5</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1539&amp;mlon=113.5597#map=17/22.1539/113.5597" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=龍環葡韻+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1539,113.5597" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
               <div class="schedule-time">
-                <span class="time">10:00-12:30</span>
+                <span class="time">14:00-15:30</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">午餐休息</div>
+              </div>
+            </div>
+
+            <details class="schedule-item expandable highlight" data-lat="22.1497" data-lng="113.5672" data-name="水舞間">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">16:30 抵達</span>
+                  <span class="transport-tag driving">計程車</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">水舞間（17:30 場次）</div>
+                  <span class="expand-hint">預留約3小時</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/house-of-dancing-water.jpg" alt="水舞間" loading="lazy" onerror="this.parentNode.hidden=true">
+                  <span class="image-caption">新濠天地外觀（劇院內禁止攝影）</span>
+                </div>
+                <p class="detail-desc">新濠天地的招牌大型匯演，由太陽馬戲團創辦人之一弗蘭克·德貢執導。表演結合水上舞台、高空特技、潛水、摩托車特技等元素，舞台可瞬間變成泳池，場面壯觀震撼。</p>
+                <p><strong>演出時間：</strong>約85分鐘（無中場休息）</p>
+                <p><strong>建議：</strong>16:30到達劇院，預留時間找座位</p>
+                <p><strong>注意：</strong>前排座位可能會被水濺到；禁止拍攝錄影</p>
+                <p><strong>費用：</strong>約 NT$1,850-3,500/人（依座位區域）</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1497&amp;mlon=113.5672#map=17/22.1497/113.5672" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=新濠天地+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1497,113.5672" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">演出後</span>
                 <span class="transport-tag driving">計程車</span>
               </div>
               <div class="schedule-main">
-                <div class="schedule-activity">官也街美食散策</div>
-                <span class="expand-hint">90-150 分鐘</span>
+                <div class="schedule-activity">晚餐及夜景後回飯店</div>
               </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">氹仔舊城美食與伴手禮街區，以輕鬆分食為主。</p>
-              <p><strong>推薦美食：</strong></p>
-              <ul class="food-list">
-                <li><strong>世記咖啡</strong> - 瓦煲咖啡、奶茶（消防局前地1號）</li>
-                <li><strong>莫義記</strong> - 木糠布丁、大菜糕、榴槤雪糕（官也街9號A）</li>
-                <li><strong>大利來記</strong> - 豬扒包（告利雅施利華街35號）</li>
-              </ul>
-              <p><strong>注意：</strong>三間店不必全部排隊；先吃鹹食再吃甜品，保留午餐彈性。</p>
-              <p><strong>費用：</strong>逛街免費，餐飲另計</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=官也街+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Rua+do+Cunha,+Taipa,+Macau" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="schedule-item expandable">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">12:30-13:30</span>
-                <span class="transport-tag walking">步行</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">龍環葡韻</div>
-                <span class="expand-hint">40-60 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">以五座綠色葡式住宅為代表，呈現氹仔昔日生活風貌。</p>
-              <p><strong>推薦：</strong>看外觀、散步拍照；有開放再入內看展；可順遊嘉模教堂附近。</p>
-              <p><strong>注意：</strong>展館開放與休館日須查公告；保持16:30抵達劇院的緩衝。</p>
-              <p><strong>費用：</strong>戶外免費，展館依公告</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=龍環葡韻+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Taipa+Houses+Museum,+Macau" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">14:00-15:30</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">午餐休息</div>
             </div>
           </div>
 
-          <details class="schedule-item expandable highlight">
-            <summary>
-              <div class="schedule-time">
-                <span class="time">16:30 抵達</span>
-                <span class="transport-tag driving">計程車</span>
-              </div>
-              <div class="schedule-main">
-                <div class="schedule-activity">水舞間（17:30 場次）</div>
-                <span class="expand-hint">預留約3小時</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">新濠天地的水上舞台表演，結合大型水景、特技和舞蹈。</p>
-              <p><strong>推薦：</strong>16:30到劇院，核對票券、入口與座位。</p>
-              <p><strong>注意：</strong>未確認2027場次；近舞台座位可能被水濺到，依票區說明。</p>
-              <p><strong>費用：</strong>需購票；原表NT$1,850/人僅供參考</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=新濠天地+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=House+of+Dancing+Water,+City+of+Dreams,+Macau" target="_blank">Google Maps</a>
-              </div>
-            </div>
-          </details>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">演出後</span>
-              <span class="transport-tag driving">計程車</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">晚餐及夜景後回飯店</div>
-            </div>
-          </div>
+          <div class="day-tip">水舞間是重點行程，16:30 抵達劇院優先。</div>
         </div>
-
-        <div class="day-tip">官也街小吃為彈性停靠點，16:30 抵達劇院優先。</div>
       </div>
 
       <!-- DAY 5 -->
-      <div class="day-card">
-        <div class="day-header">
-          <span class="day-num">DAY 5</span>
-          <span class="day-date">3/21 (日)</span>
-        </div>
-        <div class="day-title">路氹購物・返台</div>
-
-        <div class="schedule-list">
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">10:00</span>
-              <span class="transport-tag driving">計程車</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">退房寄存行李，前往威尼斯人</div>
-            </div>
+      <div id="day5" class="day-content">
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-num">DAY 5</span>
+            <span class="day-date">3/21 (日) 澳門→台灣</span>
           </div>
+          <div class="day-title">路氹購物・返台</div>
 
-          <details class="schedule-item expandable">
-            <summary>
+          <div class="schedule-list">
+            <div class="schedule-item">
               <div class="schedule-time">
-                <span class="time">10:30-13:30</span>
-                <span class="transport-tag walking">步行</span>
+                <span class="time">10:00</span>
+                <span class="transport-tag driving">計程車</span>
               </div>
               <div class="schedule-main">
-                <div class="schedule-activity">威尼斯人・午餐</div>
-                <span class="expand-hint">60-120 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">以威尼斯水都為主題的大型度假村，室內運河及仿天空天幕適合拍照。</p>
-              <p><strong>推薦：</strong>逛大運河購物中心、拍拱橋；貢多拉可選搭；用餐休息。</p>
-              <p><strong>注意：</strong>飯店很大，記住出口；搭機當日不要因排隊耽誤取行李。</p>
-              <p><strong>費用：</strong>商場免費，貢多拉等付費</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=威尼斯人+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=The+Venetian+Macao,+Cotai,+Macau" target="_blank">Google Maps</a>
+                <div class="schedule-activity">退房寄存行李，前往威尼斯人</div>
               </div>
             </div>
-          </details>
 
-          <details class="schedule-item expandable">
-            <summary>
+            <details class="schedule-item expandable" data-lat="22.1482" data-lng="113.5605" data-name="威尼斯人">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">10:30-13:30</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">威尼斯人・午餐</div>
+                  <span class="expand-hint">60-120 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/venetian.jpg" alt="威尼斯人" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">亞洲最大型的度假村綜合體之一，仿照意大利威尼斯水城設計。擁有人造天空、室內運河、威尼斯風情街道，還有超過350間商店和30間餐廳。</p>
+                <p><strong>推薦：</strong>大運河購物中心、貢多拉船、美食廣場</p>
+                <p><strong>必看：</strong>仿天空天幕、聖馬可廣場、里亞托橋</p>
+                <p><strong>注意：</strong>商場範圍極大，記住出口位置以免迷路</p>
+                <p><strong>費用：</strong>免費入場，貢多拉約 MOP$128/人</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1482&amp;mlon=113.5605#map=17/22.1482/113.5605" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=威尼斯人+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1482,113.5605" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="schedule-item expandable" data-lat="22.1436" data-lng="113.5617" data-name="巴黎人">
+              <summary>
+                <div class="schedule-time">
+                  <span class="time">13:30-15:30</span>
+                  <span class="transport-tag walking">步行</span>
+                </div>
+                <div class="schedule-main">
+                  <div class="schedule-activity">巴黎人鐵塔</div>
+                  <span class="expand-hint">30-60 分鐘</span>
+                </div>
+              </summary>
+              <div class="schedule-detail">
+                <div class="place-image">
+                  <img src="images/parisian.jpg" alt="巴黎人鐵塔" loading="lazy" onerror="this.parentNode.hidden=true">
+                </div>
+                <p class="detail-desc">按巴黎艾菲爾鐵塔1:2比例打造的複製品，高約162米，是路氹城最醒目的地標。可登上7樓和37樓觀景台，俯瞰路氹城全景。</p>
+                <p><strong>推薦：</strong>鐵塔觀景台、法式花園、巴黎人劇場</p>
+                <p><strong>必看：</strong>鐵塔燈光秀（晚間）、花園噴泉</p>
+                <p><strong>注意：</strong>登塔需購票，建議預留15:30離開</p>
+                <p><strong>費用：</strong>外觀免費，登塔約 MOP$100</p>
+                <div class="detail-actions">
+                  <a href="https://www.openstreetmap.org/?mlat=22.1436&amp;mlon=113.5617#map=17/22.1436/113.5617" target="_blank">OpenStreetMap</a>
+                  <a href="https://maps.apple.com/?q=巴黎人+澳門" target="_blank">Apple Maps</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=22.1436,113.5617" target="_blank">Google Maps</a>
+                </div>
+              </div>
+            </details>
+
+            <div class="schedule-item">
               <div class="schedule-time">
-                <span class="time">13:30-15:30</span>
-                <span class="transport-tag walking">步行</span>
+                <span class="time">15:30-16:15</span>
+                <span class="transport-tag driving">計程車</span>
               </div>
               <div class="schedule-main">
-                <div class="schedule-activity">巴黎人鐵塔</div>
-                <span class="expand-hint">30-60 分鐘</span>
-              </div>
-            </summary>
-            <div class="schedule-detail">
-              <p class="detail-desc">法式主題度假村，巴黎鐵塔是路氹代表性景觀。</p>
-              <p><strong>推薦：</strong>在巴黎人花園或公共區域拍鐵塔；有時間再逛商場。</p>
-              <p><strong>注意：</strong>登塔需依當日開放及票務；15:30離開為目標。</p>
-              <p><strong>費用：</strong>外觀免費，登塔另計</p>
-              <div class="detail-actions">
-                <a href="https://maps.apple.com/?q=巴黎人+澳門" target="_blank">Apple Maps</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=The+Parisian+Macao,+Cotai,+Macau" target="_blank">Google Maps</a>
+                <div class="schedule-activity">回飯店取行李</div>
               </div>
             </div>
-          </details>
 
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">15:30-16:15</span>
-              <span class="transport-tag driving">計程車</span>
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">16:15-17:00</span>
+                <span class="transport-tag driving">計程車</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">前往澳門機場（目標17:00前抵達）</div>
+              </div>
             </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">回飯店取行李</div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="time">20:15</span>
+              </div>
+              <div class="schedule-main">
+                <div class="schedule-activity">澳門機場 → 台灣</div>
+              </div>
             </div>
           </div>
 
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">16:15-17:00</span>
-              <span class="transport-tag driving">計程車</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">前往澳門機場（目標17:00前抵達）</div>
-            </div>
-          </div>
-
-          <div class="schedule-item">
-            <div class="schedule-time">
-              <span class="time">20:15</span>
-            </div>
-            <div class="schedule-main">
-              <div class="schedule-activity">澳門機場 → 台灣</div>
-            </div>
-          </div>
+          <div class="day-tip">最後一天不要排太滿，15:30 離開巴黎人，17:00 前抵達機場。</div>
         </div>
-
-        <div class="day-tip">退房寄存行李，15:30 離開巴黎人，17:00 前抵達機場為目標。</div>
       </div>
+    </section>
+
+    <!-- 地圖 -->
+    <section id="map" class="tab-content">
+      <h2 class="section-title">景點地圖</h2>
+
+      <div class="map-controls">
+        <button class="map-filter active" data-filter="hk">香港</button>
+        <button class="map-filter" data-filter="macau">澳門</button>
+        <button class="map-filter" data-filter="day1">D1</button>
+        <button class="map-filter" data-filter="day2">D2</button>
+        <button class="map-filter" data-filter="day3">D3</button>
+        <button class="map-filter" data-filter="day4">D4</button>
+        <button class="map-filter" data-filter="day5">D5</button>
+      </div>
+
+      <div id="leaflet-map"></div>
+
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot attraction"></span>景點</div>
+        <div class="legend-item"><span class="legend-dot food"></span>美食</div>
+        <div class="legend-item"><span class="legend-dot transport"></span>交通</div>
+      </div>
+
+      <p class="offline-map-note">香港、澳門行程範圍的地圖已內建，離線也能看（最細到街道層級）。連線時可再放大看更細的地圖。點標記可跳到該行程。</p>
     </section>
 
     <!-- 實用資訊 -->
@@ -701,9 +835,8 @@
           <li>港幣/澳門幣可互通使用（澳門找零可能給港幣）</li>
           <li>八達通卡可在香港搭車購物</li>
           <li>澳門巴士可用澳門通或現金</li>
-          <li>建議下載：Google Maps 離線地圖</li>
           <li>港澳插座為英式三腳插頭（Type G）</li>
-          <li>叮叮車從後門上車，前門付款下車</li>
+          <li>叮叮車從後門上車，前門付款下車，車資約 HK$3.3</li>
         </ul>
       </div>
 
@@ -723,9 +856,36 @@
           <li>十六浦索菲特酒店 - 約NT$7,800/兩晚</li>
         </ul>
       </div>
+
+      <details class="info-card credits">
+        <summary>地圖與照片來源</summary>
+        <p class="info-note">地圖：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者（ODbL）。照片取自 Wikimedia Commons，經裁切縮圖，依各自授權使用：</p>
+        <ul class="credits-list">
+          <li>海港城：<a href="https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B5%B7%E6%B8%AF%E5%9F%8E_Harbour_City_%E6%B5%B7%E9%81%8B%E5%A4%A7%E5%BB%88_Ocean_Terminal_%E6%93%B4%E5%BB%BA%E5%A4%A7%E6%A8%93_Extension,_2021.jpg" target="_blank" rel="noopener">Lord Jaraxxus</a>（CC BY-SA 4.0）</li>
+          <li>星光大道：<a href="https://commons.wikimedia.org/wiki/File:Statue_of_Bruce_Lee_at_Avenue_of_Stars_(16347945304).jpg" target="_blank" rel="noopener">Robin Hickmott</a>（CC BY-SA 2.0）</li>
+          <li>黃大仙祠：<a href="https://commons.wikimedia.org/wiki/File:Wong_Tai_Sin_Temple_2014_02.jpg" target="_blank" rel="noopener">KQuhen</a>（CC BY-SA 4.0）</li>
+          <li>六安居：<a href="https://commons.wikimedia.org/wiki/File:Three_of_dim_sum_at_Lin_Heung_Kui.jpg" target="_blank" rel="noopener">Peachyeung316</a>（CC BY-SA 4.0）</li>
+          <li>中環街市：<a href="https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0%E8%A1%97%E5%B8%82_Central_Market_mall_%E5%95%86%E5%A0%B4_September_2021_SS2_09.jpg" target="_blank" rel="noopener">Gorham Shing Singz</a>（CC BY-SA 4.0）</li>
+          <li>鵝頸橋打小人：<a href="https://commons.wikimedia.org/wiki/File:Canal_Road_Flyover_Villain_hitting_2018.jpg" target="_blank" rel="noopener">Wpcpey</a>（CC BY-SA 4.0）</li>
+          <li>女人街：<a href="https://commons.wikimedia.org/wiki/File:Kowloon_Tung_Choi_Street.jpg" target="_blank" rel="noopener">TonySKTO</a>（CC BY-SA 2.5）</li>
+          <li>女人街食飯公司：<a href="https://commons.wikimedia.org/wiki/File:Spare_Rib_%26_Chicken_Feet_Claypot_Rice.jpg" target="_blank" rel="noopener">Ceeseven</a>（CC BY-SA 4.0）</li>
+          <li>朗豪坊：<a href="https://commons.wikimedia.org/wiki/File:HK_MK_%E6%97%BA%E8%A7%92_Mong_Kok_%E6%9C%97%E8%B1%AA%E5%9D%8A_Langham_Place_Shopping_mall_long_escalators_n_visitors_October_2025_N13P_02.jpg" target="_blank" rel="noopener">FHSING MAgasdk</a>（CC0）</li>
+          <li>噴射飛航：<a href="https://commons.wikimedia.org/wiki/File:Ferry_of_TurboJET.jpg" target="_blank" rel="noopener">Pauloleong2002</a>（CC BY-SA 4.0）</li>
+          <li>議事亭前地：<a href="https://commons.wikimedia.org/wiki/File:Senado_Square,_Macau_(5235016236).jpg" target="_blank" rel="noopener">Rob Young from United Kingdom</a>（CC BY 2.0）</li>
+          <li>大三巴牌坊：<a href="https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg" target="_blank" rel="noopener">BenjPhoto</a>（CC BY-SA 4.0）</li>
+          <li>官也街：<a href="https://commons.wikimedia.org/wiki/File:%E5%AE%98%E4%B9%9F%E8%A1%97_Rua_do_Cunha_-_panoramio_(1).jpg" target="_blank" rel="noopener">lienyuan lee</a>（CC BY 3.0）</li>
+          <li>龍環葡韻：<a href="https://commons.wikimedia.org/wiki/File:Taipa_Houses%E2%80%93Museum_5.jpg" target="_blank" rel="noopener">SH6188</a>（CC BY-SA 4.0）</li>
+          <li>水舞間：<a href="https://commons.wikimedia.org/wiki/File:The_City_of_Dreams_Hyatt_Macao.jpg" target="_blank" rel="noopener">WiNG</a>（CC BY-SA 3.0）</li>
+          <li>威尼斯人：<a href="https://commons.wikimedia.org/wiki/File:The_Grand_Canal_Shoppes_-_panoramio.jpg" target="_blank" rel="noopener">lienyuan lee</a>（CC BY 3.0）</li>
+          <li>巴黎人鐵塔：<a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_-_The_Parisian_Macao.jpg" target="_blank" rel="noopener">Iswzo</a>（CC BY-SA 4.0）</li>
+        </ul>
+      </details>
     </section>
   </main>
 
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="tiles/manifest.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

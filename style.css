@@ -661,6 +661,246 @@ details.schedule-item.food-item > summary {
   font-weight: bold;
 }
 
+/* Day Tabs */
+.day-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 -16px 12px;
+  padding: 8px 16px;
+  position: sticky;
+  top: 49px;
+  z-index: 90;
+  background: var(--bg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-tab {
+  flex: 1;
+  min-width: 56px;
+  padding: 9px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.day-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.day-content {
+  display: none;
+}
+
+.day-content.active {
+  display: block;
+}
+
+details.schedule-item[open] > summary .schedule-activity {
+  color: var(--primary);
+}
+
+/* Place photos */
+.place-image {
+  margin: 0 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e3ecee;
+  position: relative;
+}
+
+.place-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 10px 6px;
+  font-size: 11px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+.detail-actions .show-on-map {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.detail-actions a,
+.detail-actions a:last-child {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Map */
+.map-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-filter {
+  flex: 1;
+  min-width: 44px;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.map-filter.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+#leaflet-map {
+  height: 62vh;
+  min-height: 340px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #dfe9ec;
+  z-index: 1;
+  font-family: inherit;
+}
+
+.map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--primary);
+}
+
+.map-pin.food,
+.legend-dot.food {
+  background: #e08a00;
+}
+
+.map-pin.transport,
+.legend-dot.transport {
+  background: #3b5bdb;
+}
+
+.map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  min-width: 130px;
+}
+
+.map-popup strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.map-popup span {
+  color: var(--text-light);
+}
+
+.map-popup button,
+.locate-btn {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.locate-btn {
+  margin-top: 10px;
+  background: white;
+  color: var(--text);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.map-legend {
+  display: flex;
+  gap: 16px;
+  margin: 10px 2px 6px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.offline-map-note {
+  font-size: 12px;
+  color: var(--text-light);
+  margin: 0 2px;
+}
+
+/* Credits */
+details.credits > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.credits-list {
+  margin: 8px 0 0 18px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.credits-list a,
+.credits .info-note a {
+  color: var(--primary);
+}
+
 /* Offline indicator */
 .offline-banner {
   position: fixed;
@@ -673,6 +913,7 @@ details.schedule-item.food-item > summary {
   padding: 10px;
   font-size: 14px;
   display: none;
+  z-index: 2000;
   padding-bottom: calc(10px + var(--safe-bottom));
 }
 
