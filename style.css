@@ -178,13 +178,13 @@ main {
   border-bottom: 1px solid var(--border);
 }
 
-.day-schedule {
-  list-style: none;
-  padding: 8px 16px;
+/* Schedule List */
+.schedule-list {
+  padding: 8px 0;
 }
 
-.day-schedule li {
-  padding: 10px 0;
+.schedule-item {
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
@@ -192,16 +192,163 @@ main {
   align-items: flex-start;
 }
 
-.day-schedule li:last-child {
+.schedule-item:last-child {
   border-bottom: none;
 }
 
-.day-schedule li.highlight {
-  background: var(--highlight);
-  margin: 8px -16px;
+.schedule-item.optional {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* Expandable Schedule Items */
+details.schedule-item {
+  display: block;
+  padding: 0;
+}
+
+details.schedule-item > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
   padding: 12px 16px;
-  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.schedule-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.schedule-item > summary::marker {
+  display: none;
+}
+
+details.schedule-item.highlight > summary {
+  background: var(--highlight);
   border-left: 4px solid var(--highlight-border);
+}
+
+details.schedule-item.food-item > summary {
+  background: linear-gradient(to right, #fff8f0, white);
+  border-left: 3px solid #f5a623;
+}
+
+.schedule-time {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 85px;
+}
+
+.schedule-main {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.schedule-activity {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.expand-hint {
+  font-size: 11px;
+  color: var(--text-light);
+  background: #f0f4f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Schedule Detail (expanded content) */
+.schedule-detail {
+  padding: 12px 16px 16px;
+  background: #f8fafb;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.schedule-detail p {
+  margin-bottom: 8px;
+}
+
+.schedule-detail .detail-desc {
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.schedule-detail strong {
+  color: var(--primary-dark);
+}
+
+.schedule-detail .detail-address {
+  font-size: 13px;
+  color: var(--text-light);
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+}
+
+.schedule-detail .food-list {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding-left: 0;
+}
+
+.schedule-detail .food-list li {
+  padding: 6px 0;
+  padding-left: 16px;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+
+.schedule-detail .food-list li:last-child {
+  border-bottom: none;
+}
+
+.schedule-detail .food-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #f5a623;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-actions a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.detail-actions a:last-child {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.detail-actions a:active {
+  opacity: 0.8;
 }
 
 .time {
