@@ -1,6 +1,6 @@
 importScripts('./tiles/manifest.js');
 
-const CACHE_NAME = 'hk-macau-travel-v4';
+const CACHE_NAME = 'hk-macau-travel-v5';
 const RUNTIME_TILES = 'osm-runtime-tiles';
 
 // Must all succeed for the app to install

@@ -20,7 +20,11 @@
   </header>
 
   <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="schedule">行程</button>
+    <button class="tab-btn active" data-tab="schedule" data-day="day1">Day 1</button>
+    <button class="tab-btn" data-tab="schedule" data-day="day2">Day 2</button>
+    <button class="tab-btn" data-tab="schedule" data-day="day3">Day 3</button>
+    <button class="tab-btn" data-tab="schedule" data-day="day4">Day 4</button>
+    <button class="tab-btn" data-tab="schedule" data-day="day5">Day 5</button>
     <button class="tab-btn" data-tab="map">地圖</button>
     <button class="tab-btn" data-tab="info">資訊</button>
   </nav>
@@ -28,29 +32,6 @@
   <main>
     <!-- 行程 -->
     <section id="schedule" class="tab-content active">
-      <div class="flight-card">
-        <div class="flight-header">長榮航空</div>
-        <div class="flight-info">
-          <div class="flight-leg">
-            <span class="flight-label">去程 3/17</span>
-            <span class="flight-time">09:50 台灣 → 11:50 香港</span>
-          </div>
-          <div class="flight-leg">
-            <span class="flight-label">回程 3/21</span>
-            <span class="flight-time">20:15 澳門 → 22:00 台灣</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day Tabs -->
-      <nav class="day-tabs">
-        <button class="day-tab active" data-day="day1">Day 1</button>
-        <button class="day-tab" data-day="day2">Day 2</button>
-        <button class="day-tab" data-day="day3">Day 3</button>
-        <button class="day-tab" data-day="day4">Day 4</button>
-        <button class="day-tab" data-day="day5">Day 5</button>
-      </nav>
-
       <!-- DAY 1 -->
       <div id="day1" class="day-content active">
         <div class="day-card">

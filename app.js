@@ -1,24 +1,33 @@
-// ---------- Main tabs ----------
+// ---------- Tabs: Day 1-5, map, info (single level) ----------
+let currentTab = 'schedule';
+let currentDay = 'day1';
+
+function updateNav() {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const active = b.dataset.tab === currentTab && (!b.dataset.day || b.dataset.day === currentDay);
+    b.classList.toggle('active', active);
+    if (active) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+}
+
 function showTab(tabId) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  currentTab = tabId;
   document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
+  updateNav();
   if (tabId === 'map') initMap();
 }
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => showTab(btn.dataset.tab));
-});
-
-// ---------- Day tabs ----------
 function showDay(dayId) {
-  document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.day === dayId));
+  currentDay = dayId;
   document.querySelectorAll('.day-content').forEach(c => c.classList.toggle('active', c.id === dayId));
+  updateNav();
 }
 
-document.querySelectorAll('.day-tab').forEach(btn => {
+document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    showDay(btn.dataset.day);
-    btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (btn.dataset.day) showDay(btn.dataset.day);
+    showTab(btn.dataset.tab);
+    window.scrollTo(0, 0);
   });
 });
 
@@ -259,4 +268,5 @@ if (!navigator.onLine) {
   const id = location.hash.slice(1);
   if (/^day[1-5]$/.test(id)) showDay(id);
   else if (id === 'map' || id === 'info') showTab(id);
+  if (id) window.addEventListener('load', () => window.scrollTo(0, 0));
 })();
