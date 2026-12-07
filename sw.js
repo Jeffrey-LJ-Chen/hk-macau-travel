@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-macau-travel-v1';
+const CACHE_NAME = 'hk-macau-travel-v2';
 const urlsToCache = [
   './',
   './index.html',

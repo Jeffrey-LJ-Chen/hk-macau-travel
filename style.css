@@ -5,20 +5,22 @@
 }
 
 :root {
-  --primary: #e74c3c;
-  --primary-dark: #c0392b;
-  --bg: #f5f5f5;
+  --primary: #086e76;
+  --primary-dark: #065a61;
+  --primary-light: #e8f3f2;
+  --bg: #f3f6f7;
   --card-bg: #ffffff;
-  --text: #333333;
-  --text-light: #666666;
-  --border: #e0e0e0;
-  --highlight: #fff3cd;
+  --text: #183343;
+  --text-light: #526b76;
+  --border: #dbe5e8;
+  --highlight: #fff8e6;
+  --highlight-border: #f5c842;
   --safe-top: env(safe-area-inset-top);
   --safe-bottom: env(safe-area-inset-bottom);
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -28,21 +30,21 @@ body {
 
 /* Header */
 header {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: linear-gradient(135deg, #163a4a, #1a4a5a);
   color: white;
   padding: 24px 20px 20px;
   text-align: center;
 }
 
 header h1 {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   margin-bottom: 4px;
 }
 
 .subtitle {
   font-size: 14px;
-  opacity: 0.9;
+  color: #cce0e5;
 }
 
 /* Tab Navigation */
@@ -109,7 +111,7 @@ main {
 
 /* Flight Card */
 .flight-card {
-  background: linear-gradient(135deg, #2c3e50, #34495e);
+  background: linear-gradient(135deg, #163a4a, #1a4a5a);
   color: white;
   border-radius: 12px;
   padding: 16px;
@@ -145,6 +147,7 @@ main {
   margin-bottom: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
 }
 
 .day-header {
@@ -166,16 +169,27 @@ main {
   opacity: 0.9;
 }
 
+.day-title {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 16px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-bottom: 1px solid var(--border);
+}
+
 .day-schedule {
   list-style: none;
-  padding: 12px 16px;
+  padding: 8px 16px;
 }
 
 .day-schedule li {
-  padding: 8px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border);
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
 }
 
 .day-schedule li:last-child {
@@ -187,13 +201,57 @@ main {
   margin: 8px -16px;
   padding: 12px 16px;
   font-weight: 600;
+  border-left: 4px solid var(--highlight-border);
 }
 
 .time {
   color: var(--primary);
   font-weight: 600;
-  min-width: 50px;
+  min-width: 85px;
+  font-size: 13px;
+}
+
+.activity {
+  flex: 1;
   font-size: 14px;
+  min-width: 150px;
+}
+
+.transport-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.transport-tag.transit {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.transport-tag.walking {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.transport-tag.driving {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.transport-tag.ferry {
+  background: #e0f7fa;
+  color: #00838f;
+}
+
+.day-tip {
+  font-size: 13px;
+  padding: 10px 16px;
+  background: #f8f9fa;
+  color: var(--text-light);
+  border-top: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
 }
 
 /* Place Card */
@@ -203,18 +261,33 @@ main {
   padding: 16px;
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
 }
 
 .place-card.highlight-card {
   border: 2px solid var(--primary);
-  background: linear-gradient(to bottom, #fff5f5, white);
+  background: linear-gradient(to bottom, var(--primary-light), white);
+}
+
+.place-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
 }
 
 .place-category {
   font-size: 12px;
   color: var(--primary);
   font-weight: 600;
-  margin-bottom: 4px;
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.place-duration {
+  font-size: 12px;
+  color: var(--text-light);
 }
 
 .place-name {
@@ -229,19 +302,91 @@ main {
   margin-bottom: 12px;
 }
 
+/* Details/Summary */
+.place-details,
+.food-details {
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.place-details summary,
+.food-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 14px;
+  padding: 6px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.place-details summary::before,
+.food-details summary::before {
+  content: "+";
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.place-details[open] summary::before,
+.food-details[open] summary::before {
+  content: "-";
+}
+
+.place-details summary::-webkit-details-marker,
+.food-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-content {
+  padding: 10px 0;
+}
+
+.detail-content p {
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.detail-content .address {
+  font-size: 13px;
+  color: var(--text-light);
+  word-break: break-word;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+/* Place Actions */
+.place-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .map-link {
   display: inline-block;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #f4faf9;
+  color: var(--text);
+}
+
+.map-link.primary {
   background: var(--primary);
   color: white;
-  text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
+  border-color: var(--primary);
 }
 
 .map-link:active {
-  background: var(--primary-dark);
+  opacity: 0.8;
 }
 
 /* Food Card */
@@ -251,15 +396,34 @@ main {
   padding: 14px 16px;
   margin-bottom: 10px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
+}
+
+.food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
 }
 
 .food-name {
   font-size: 16px;
   font-weight: 600;
-  margin-bottom: 4px;
+}
+
+.food-duration {
+  font-size: 12px;
+  color: var(--text-light);
 }
 
 .food-type {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.food-desc {
   font-size: 14px;
   color: var(--text-light);
   margin-bottom: 10px;
@@ -272,6 +436,7 @@ main {
   padding: 16px;
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
 }
 
 .info-card h3 {
@@ -280,8 +445,15 @@ main {
   color: var(--text);
 }
 
+.info-card h4 {
+  font-size: 14px;
+  margin: 14px 0 8px;
+  color: var(--text);
+}
+
 .info-card.highlight-card {
   border: 2px solid var(--primary);
+  background: linear-gradient(to bottom, var(--primary-light), white);
 }
 
 .info-table {
@@ -306,6 +478,16 @@ main {
 .info-table a {
   color: var(--primary);
   text-decoration: none;
+}
+
+.info-note {
+  font-size: 13px;
+  color: var(--text-light);
+  margin: 8px 0;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid var(--primary);
 }
 
 .tips-list {
@@ -349,4 +531,28 @@ main {
 
 .offline-banner.show {
   display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .time {
+    min-width: 70px;
+  }
+
+  .place-actions {
+    flex-direction: column;
+  }
+
+  .map-link {
+    text-align: center;
+  }
+
+  .day-schedule li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .transport-tag {
+    align-self: flex-start;
+  }
 }
