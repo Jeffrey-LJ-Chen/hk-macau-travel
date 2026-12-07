@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成 PWA 圖標</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; text-align: center; }
+    canvas { border: 1px solid #ccc; margin: 10px; }
+    button { padding: 15px 30px; font-size: 18px; margin: 10px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 8px; }
+    .instructions { max-width: 500px; margin: 20px auto; text-align: left; background: #f5f5f5; padding: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>PWA 圖標生成器</h1>
+
+  <div>
+    <canvas id="icon192" width="192" height="192"></canvas>
+    <canvas id="icon512" width="512" height="512"></canvas>
+  </div>
+
+  <div>
+    <button onclick="download('icon192', 'icon-192.png')">下載 192x192</button>
+    <button onclick="download('icon512', 'icon-512.png')">下載 512x512</button>
+  </div>
+
+  <div class="instructions">
+    <h3>使用說明：</h3>
+    <ol>
+      <li>點擊上方按鈕下載兩個圖標</li>
+      <li>將下載的圖標放到 <code>icons/</code> 資料夾中</li>
+      <li>完成後可以刪除此頁面</li>
+    </ol>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Background with rounded corners
+      ctx.fillStyle = '#e74c3c';
+      ctx.beginPath();
+      const radius = size * 0.2;
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.fill();
+
+      // Inner circle
+      ctx.fillStyle = '#c0392b';
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size*0.38, 0, Math.PI*2);
+      ctx.fill();
+
+      // Text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size/4}px -apple-system, Helvetica, Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('HK', size/2, size/2 - size/8);
+      ctx.fillText('MO', size/2, size/2 + size/6);
+    }
+
+    function download(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Draw icons on load
+    drawIcon('icon192', 192);
+    drawIcon('icon512', 512);
+  </script>
+</body>
+</html>
