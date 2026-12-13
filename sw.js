@@ -1,7 +1,7 @@
 importScripts('./tiles/manifest.js');
 
 // Bump together with the 最後更新 stamp in index.html
-const CACHE_NAME = 'hk-macau-travel-v8';
+const CACHE_NAME = 'hk-macau-travel-v9';
 const RUNTIME_TILES = 'osm-runtime-tiles';
 
 // Must all succeed for the app to install
@@ -22,11 +22,12 @@ const coreFiles = [
 const extraFiles = [
   './images/avenue-of-stars.jpg',
   './images/central-market.jpg',
-  './images/harbour-city.jpg',
+  './images/goldfish-street.jpg',
   './images/house-of-dancing-water.jpg',
   './images/ladies-market.jpg',
   './images/langham-place.jpg',
   './images/luk-on-kui.jpg',
+  './images/night-bus.jpg',
   './images/parisian.jpg',
   './images/rua-do-cunha.jpg',
   './images/ruins-of-st-paul.jpg',
