@@ -1019,3 +1019,14 @@ button.map-link {
   line-height: 1.4;
   pointer-events: none;
 }
+
+/* Airport arrivals-level map inside the airport card */
+.airport-map-box { margin: 12px 0; }
+.airport-map-title { font-weight: 700; margin: 0 0 6px; }
+.airport-map { display: block; width: 100%; height: auto; border: 1px solid #d5dbe0; border-radius: 10px; font-family: inherit; }
+.airport-legend-head { margin: 10px 0 2px; font-weight: 700; font-size: 14px; }
+.airport-legend-head .lg { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.lg.a { background: #b42318; } .lg.b { background: #5c6b73; } .lg.c { background: #b45309; }
+.airport-legend { margin: 0; padding-left: 26px; font-size: 14px; line-height: 1.6; }
+.airport-legend li::marker { font-weight: 700; }
+.airport-legend li.a::marker { color: #b42318; } .airport-legend li.b::marker { color: #5c6b73; } .airport-legend li.c::marker { color: #b45309; }
