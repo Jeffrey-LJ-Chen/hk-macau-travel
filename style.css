@@ -984,3 +984,33 @@ button.map-link {
 .om-steps li {
   margin-bottom: 4px;
 }
+
+/* Hotel shuttle timetable */
+.shuttle-table th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-light);
+  padding-bottom: 4px;
+}
+
+.shuttle-table td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Last-updated stamp, bottom-right of the screen */
+.last-updated {
+  position: fixed;
+  right: 8px;
+  bottom: calc(6px + var(--safe-bottom));
+  z-index: 1500;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+}
