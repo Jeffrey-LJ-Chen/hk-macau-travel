@@ -1030,3 +1030,17 @@ button.map-link {
 .airport-legend { margin: 0; padding-left: 26px; font-size: 14px; line-height: 1.6; }
 .airport-legend li::marker { font-weight: 700; }
 .airport-legend li.a::marker { color: #b42318; } .airport-legend li.b::marker { color: #5c6b73; } .airport-legend li.c::marker { color: #b45309; }
+
+/* Horizontal route strip: stations left to right, scrolls sideways on narrow screens */
+.route-line { display: flex; align-items: flex-start; overflow-x: auto; padding: 14px 4px 10px; margin: 4px 0 10px; background: #f6f8f9; border: 1px solid #d5dbe0; border-radius: 10px; --ae: #00888a; --tcl: #f08a24; --walk: #8a5a00; }
+.rl-stop { flex: none; width: 46px; text-align: center; font-size: 13px; line-height: 1.3; }
+.rl-stop b { display: block; margin-top: 4px; white-space: nowrap; }
+.rl-stop small { display: block; color: #5f6670; font-size: 11px; white-space: nowrap; }
+.rl-dot { display: block; width: 14px; height: 14px; margin: 0 auto; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-sizing: border-box; }
+.rl-stop.ae { --c: var(--ae); } .rl-stop.tcl { --c: var(--tcl); } .rl-stop.walk { --c: var(--walk); }
+.rl-stop.change .rl-dot { width: 18px; height: 18px; margin-top: -2px; border-color: var(--ae) var(--tcl) var(--tcl) var(--ae); }
+.rl-seg { flex: 1 0 34px; position: relative; height: 14px; margin: 0 -12px; }
+.rl-seg::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 4px; background: var(--c); border-radius: 2px; }
+.rl-seg.ae { --c: var(--ae); flex-basis: 64px; } .rl-seg.tcl { --c: var(--tcl); }
+.rl-seg.walk { --c: var(--walk); flex-basis: 56px; } .rl-seg.walk::before { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
+.rl-seg small { position: absolute; left: 0; right: 0; top: -14px; text-align: center; font-size: 11px; font-weight: 700; color: var(--c); white-space: nowrap; }
