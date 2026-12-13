@@ -32,6 +32,23 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
+// ---------- Organic Maps ----------
+// Opens the app at the place when installed (offline too); otherwise falls back to the omaps.app web page.
+// Parameter order matters to the app's parser: v, ll, then n.
+function organicMapsUrl(p) {
+  return 'https://omaps.app/map?v=1&ll=' + p.lat + ',' + p.lng + '&n=' + encodeURIComponent(p.name);
+}
+
+function organicMapsLink(p, text) {
+  const a = document.createElement('a');
+  a.href = organicMapsUrl(p);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.className = 'om-link';
+  a.textContent = text;
+  return a;
+}
+
 // ---------- Places (read from the schedule) ----------
 const places = [];
 document.querySelectorAll('details.schedule-item[data-lat]').forEach(el => {
@@ -56,6 +73,7 @@ document.querySelectorAll('details.schedule-item[data-lat]').forEach(el => {
     btn.textContent = '在地圖上看';
     btn.addEventListener('click', () => focusPlace(place));
     actions.prepend(btn);
+    btn.after(organicMapsLink(place, 'Organic Maps'));
   }
 });
 
@@ -146,6 +164,7 @@ function initMap() {
       go.addEventListener('click', () => openInSchedule(p));
       box.append(go);
     }
+    box.append(organicMapsLink(p, '用 Organic Maps 導航'));
     p.marker.bindPopup(box);
   });
 
@@ -216,6 +235,72 @@ function openInSchedule(p) {
 
 window.addEventListener('online', () => { if (map && onlineLayer) onlineLayer.addTo(map); });
 window.addEventListener('offline', () => { if (map && onlineLayer) onlineLayer.remove(); });
+
+// ---------- Export every place as Organic Maps bookmarks (KML) ----------
+const DAY_COLOURS = { day1: 'red', day2: 'blue', day3: 'green', day4: 'orange', day5: 'purple' };
+
+function xmlEscape(text) {
+  return String(text).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+}
+
+function buildKml() {
+  const styles = Object.values(DAY_COLOURS).map(c =>
+    '  <Style id="placemark-' + c + '"><IconStyle><Icon><href>https://omaps.app/placemarks/placemark-' + c + '.png</href></Icon></IconStyle></Style>'
+  );
+  const marks = allPlaces.map(p => {
+    const day = p.day.slice(3);
+    const date = document.querySelector('#' + p.day + ' .day-date');
+    return [
+      '  <Placemark>',
+      '    <name>D' + day + '-' + p.num + ' ' + xmlEscape(p.name) + '</name>',
+      '    <description>' + xmlEscape((date ? date.textContent + '｜' : '') + p.time.trim()) + '</description>',
+      '    <styleUrl>#placemark-' + DAY_COLOURS[p.day] + '</styleUrl>',
+      '    <Point><coordinates>' + p.lng + ',' + p.lat + ',0</coordinates></Point>',
+      '  </Placemark>'
+    ].join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<kml xmlns="http://www.opengis.net/kml/2.2">',
+    '<Document>',
+    '  <name>港澳行程 2027</name>',
+    styles.join('\n'),
+    marks.join('\n'),
+    '</Document>',
+    '</kml>',
+    ''
+  ].join('\n');
+}
+
+const exportBtn = document.getElementById('export-kml');
+if (exportBtn) {
+  exportBtn.addEventListener('click', async () => {
+    const name = 'hk-macau-trip.kml';
+    const type = 'application/vnd.google-earth.kml+xml';
+    const kml = buildKml();
+
+    // Phones: hand the file to the share sheet so it can go straight to Organic Maps
+    try {
+      const file = new File([kml], name, { type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '港澳行程 2027' });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return; // user closed the share sheet
+    }
+
+    // Otherwise download it
+    const url = URL.createObjectURL(new Blob([kml], { type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+}
 
 // ---------- Service Worker ----------
 if ('serviceWorker' in navigator) {
