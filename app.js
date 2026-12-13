@@ -60,7 +60,9 @@ document.querySelectorAll('details.schedule-item[data-lat]').forEach(el => {
     lng: parseFloat(el.dataset.lng),
     day: el.closest('.day-content').id,
     time: el.querySelector('.time').textContent,
-    type: transport ? 'transport' : el.classList.contains('food-item') ? 'food' : 'attraction'
+    type: el.dataset.type || (transport ? 'transport' : el.classList.contains('food-item') ? 'food' : 'attraction'),
+    // Far-away points (the Hong Kong airport) stay on the map but do not set the opening view
+    far: !!el.dataset.far
   };
   places.push(place);
 
@@ -77,18 +79,8 @@ document.querySelectorAll('details.schedule-item[data-lat]').forEach(el => {
   }
 });
 
-// Extra points that are not expandable schedule items
-const extraPlaces = [
-  { name: '澳門外港碼頭', lat: 22.1977, lng: 113.5590, day: 'day3', time: '10:00 抵達', type: 'transport' },
-  { name: '澳門國際機場', lat: 22.1560, lng: 113.5760, day: 'day5', time: '17:00 前抵達', type: 'transport' }
-];
-// Day 3 order: ferry terminal (HK) -> outer harbour -> old town; Day 5: airport last
-const allPlaces = [];
-places.forEach(p => {
-  allPlaces.push(p);
-  if (p.name === '港澳碼頭') allPlaces.push(extraPlaces[0]);
-});
-allPlaces.push(extraPlaces[1]);
+// Every map point comes from an expandable schedule item, in schedule order
+const allPlaces = places.slice();
 
 // Number each place within its day
 const dayCount = {};
@@ -217,8 +209,9 @@ function showDayOnMap(dayId, focus) {
     focus.marker.openPopup();
   } else if (shown.length) {
     // Ferry day covers both cities: frame the Macau stops, the Hong Kong pier is a pan away
-    const macau = shown.filter(p => p.lng < 113.8);
-    const frame = macau.length && macau.length < shown.length ? macau : shown;
+    const near = shown.filter(p => !p.far);
+    const macau = near.filter(p => p.lng < 113.8);
+    const frame = macau.length && macau.length < near.length ? macau : near.length ? near : shown;
     map.fitBounds(L.latLngBounds(frame.map(p => [p.lat, p.lng])).pad(0.2), { maxZoom: 15, animate: false });
   }
 }

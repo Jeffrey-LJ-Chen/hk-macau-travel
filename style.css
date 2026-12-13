@@ -826,6 +826,11 @@ details.schedule-item {
   background: #3b5bdb;
 }
 
+.map-pin.hotel,
+.legend-dot.hotel {
+  background: #8a5a00;
+}
+
 .map-popup {
   display: flex;
   flex-direction: column;
